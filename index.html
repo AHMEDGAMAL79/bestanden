@@ -3,8 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bestanden B1 Coach</title>
+<title>Bestanden: German B1 Exam Coach for Goethe &amp; telc | Join the Waitlist</title>
+<meta name="description" content="Pass your German B1 exam on the first try. Exam-style practice for Goethe and telc, instant AI marking of writing and speaking, and a daily plan to your exam date. Join the waitlist.">
+<meta name="theme-color" content="#d2302a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bestanden">
+<meta property="og:title" content="Bestanden: Pass your German B1 exam on the first try">
+<meta property="og:description" content="AI-marked writing and speaking, real exam-style tasks and a day-by-day plan for Goethe and telc B1. Join the waitlist for early access.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Bestanden: Pass your German B1 exam on the first try">
+<meta name="twitter:description" content="AI-marked writing and speaking and a daily plan to your exam date. Join the waitlist.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect width='30' height='30' rx='7' fill='%23d2302a'/%3E%3Cpath d='M8 15.5l4.5 4.5L22 10' stroke='%23fff' stroke-width='3.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Bestanden","description":"German B1 exam coach for Goethe and telc with AI marking and a daily study plan."}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#111317);--soft:light-dark(#f4f3ef,#1a1d22);--ink:light-dark(#15171c,#eceae4);--mute:light-dark(#555a63,#a3a8b0);--red:#d2302a;--hl:#ffe36e;--line:light-dark(#e2e0da,#2a2e35)}
@@ -18,6 +30,12 @@ h2{font-size:clamp(28px,3.6vw,40px);font-weight:700}
 input,select{font:500 16px "IBM Plex Sans",sans-serif;min-height:52px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
 .btn:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 .vh{position:absolute;left:-9999px}
+.skip{position:absolute;left:-9999px;top:8px;background:var(--red);color:#fff;padding:10px 16px;border-radius:8px;z-index:10;font-weight:700}
+.skip:focus{left:8px}
+.err{color:var(--red);font-size:14px;margin:8px 0 0;flex:1 1 100%}
+html{scroll-behavior:smooth}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn:hover:not(:disabled){filter:brightness(1.08)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 nav{padding:18px max(5vw,16px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
@@ -103,8 +121,10 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mute);text-align:ce
 </style>
 </head>
 <body>
-<nav><div class="wrap"><a class="logo" href="#top"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#d2302a"/><path d="M8 15.5l4.5 4.5L22 10" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Bestanden</a><a class="j" href="#join">Get early access</a></div></nav>
+<a class="skip" href="#main">Skip to content</a>
+<nav aria-label="Main"><div class="wrap"><a class="logo" href="#top"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#d2302a"/><path d="M8 15.5l4.5 4.5L22 10" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Bestanden</a><a class="j" href="#join">Get early access</a></div></nav>
 
+<main id="main">
 <header class="band hero" id="top"><div class="wrap">
 <div>
 <h1>Pass your German <mark>B1 exam</mark> on the first try.</h1>
@@ -207,7 +227,8 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mute);text-align:ce
 </form>
 <div class="ok" id="ok2" role="status"></div>
 </div></section>
-<footer>Bestanden · Independent exam practice, not affiliated with the Goethe-Institut or telc · We only use your email to tell you about Bestanden.</footer>
+</main>
+<footer role="contentinfo">Bestanden · Independent exam practice, not affiliated with the Goethe-Institut or telc · We only use your email to tell you about Bestanden.</footer>
 
 <script>
 {
@@ -230,10 +251,21 @@ ev.preventDefault();
 const email = e.value.trim();
 if (!valid(email)) { e.focus(); e.setCustomValidity("Please enter a valid email"); e.reportValidity(); e.setCustomValidity(""); return; }
 const data = Object.assign({ email, source: fid }, extra ? extra() : {});
+const btn = f.querySelector("button[type=submit]");
+const old = f.querySelector(".err"); if (old) old.remove();
+btn.disabled = true;
+try {
 if (ENDPOINT) {
-try { await fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) }); } catch {}
+const res = await fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) });
+if (!res.ok) throw new Error("bad status");
 }
 done(f, o);
+} catch {
+btn.disabled = false;
+const p = document.createElement("p"); p.className = "err"; p.setAttribute("role", "alert");
+p.textContent = "Something went wrong. Please check your connection and try again.";
+f.appendChild(p);
+}
 });
 };
 wire("f1", "e1", "ok1");
